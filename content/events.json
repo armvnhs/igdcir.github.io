@@ -2,6 +2,18 @@
   "items": [
     {
       "id": "branding",
+      "title": "کمپ دیزاین ۲",
+      "image": "/assets/img/Untitled-1.jpg",
+      "category": "رویداد",
+      "day": "هفته اول دی ماه",
+      "time": "۱۱ صبح",
+      "location": "خانه صفوی",
+      "admission": "paid",
+      "price": "به زودی",
+      "registration": false
+    },
+    {
+      "id": "branding",
       "title": "دیزاین آزاد",
       "image": "/assets/img/images.jpg",
       "category": "رویداد",
@@ -14,32 +26,6 @@
       "admission": "free",
       "registration": false,
       "registrationUrl": "https://igdc.ir/"
-    },
-    {
-      "id": "poster",
-      "title": "رویداد گرافیک اصفهان",
-      "image": "/assets/img/images (1).jpg",
-      "category": "رویداد",
-      "day": "۱۳",
-      "month": "آذر",
-      "year": "۱۴۰۴",
-      "time": "۱۶ تا ۲۰",
-      "location": "اصفهان",
-      "description": "با سخنرانی: رضا عابدینی\nنشست تخصصی با : \nاحمدرضا میرمقتدایی \nرسول کمالی دولت آبادی  \nنیما پیراسته ",
-      "admission": "free",
-      "registration": false
-    },
-    {
-      "id": "branding",
-      "title": "کمپ دیزاین ۲",
-      "image": "/assets/img/Untitled-1.jpg",
-      "category": "رویداد",
-      "day": "هفته اول دی ماه",
-      "time": "۱۱ صبح",
-      "location": "خانه صفوی",
-      "admission": "paid",
-      "price": "به زودی",
-      "registration": false
     }
   ]
 }
