@@ -208,3 +208,119 @@ img.soft.is-instant.is-loaded,.ph img.soft.is-instant.is-loaded{animation:none}
 #team .members-strip:has(>.empty-state){display:block}.prereg-dialog .contact-intro{margin-bottom:20px}.prereg-dialog .cform .btn{justify-self:end}
 /* Standalone pre-registration page */
 .prereg-layout{max-width:620px;margin-inline:auto}.prereg-layout .collection-heading{margin-bottom:24px}.prereg-layout .cform .btn{justify-self:end}
+
+/* Readable type scale: raise small text across the site */
+.brand-wordmark b,#hdr .brand-wordmark b{font-size:13px}
+.brand-wordmark small,#hdr .brand-wordmark small{font-size:12px}
+nav a{font-size:14px}
+.cta,.btn{font-size:14px}
+.hero .sub{font-size:clamp(15px,1.6vw,18px)}
+.feature-copy p{font-size:15px}
+.feature-link{font-size:14px}
+.stat span{font-size:13px}
+.section-heading>p{font-size:14px}
+.eyebrow,.club-footer .eyebrow{font-size:13px}
+.text-link,.all-members{font-size:13px}
+.empty-state{font-size:14px}
+.cap b{font-size:14px}.cap span{font-size:12px}
+.mi h3{font-size:16px}.mi p{font-size:13px}
+.rail-status{font-size:13px}
+.statement span{font-size:15px}
+.val h3{font-size:15px}.val p{font-size:14px}
+.contact-copy>p{font-size:15px}
+.contact-socials a{font-size:13px}.contact-socials b{font-size:14px}
+.cform h3{font-size:19px}
+.fld label,.contact-dialog .fld label{font-size:13px}
+.optional{font-size:12px}
+.fld input,.fld select,.fld textarea{font-size:14px}
+.form-note,.contact-dialog .form-note{font-size:12px}
+.fstat{font-size:14px}
+.footer-name{font-size:13px}
+.footer-description,.footer-socials a,.copyright{font-size:12px}
+.collection-heading p{font-size:14px}
+.membership-dialog>p{font-size:14px}
+.membership-content>p{font-size:14px}
+.membership-state{font-size:12px}
+.social-link{font-size:13px}
+.footer-top p{font-size:14px}
+.footer-cta{font-size:14px}
+.footer-identity p+p{font-size:13px}
+.footer-columns h3{font-size:13px}
+.club-footer nav.footer-links a,.footer-networks a{font-size:13px}
+.club-footer .footer-networks a.network-link{font-size:14px}
+.footer-bottom{font-size:12px;flex-wrap:wrap}
+.sponsor-name{font-size:13px}
+.sponsors-empty{font-size:14px}
+.contact-networks .network-label{font-size:13px}
+.contact-networks .network-handle{font-size:12px}
+.poster-toolbar h2{font-size:15px}
+.events .event-date{font-size:13px}
+.events .event-type{font-size:12px}
+.events .event-description{font-size:15px}
+.events .event-meta{font-size:13px}
+.events .event-admission{font-size:13px}
+.events .event-pending{font-size:13px}
+.events .reg{font-size:14px}
+.gx-search input{font-size:14px}
+.gx-results{font-size:13px}
+.gx-meta{font-size:13px}
+.gx-card-body>p{font-size:14px}
+.gx-back{font-size:13px}
+.gx-page-link,.gx-page-number{font-size:14px}
+.gx-photo-summary{font-size:13px}
+.gx-photo figcaption{font-size:13px}
+.gx-lightbox .gx-position{font-size:14px}
+.club-facts dt{font-size:13px}
+.club-facts dd{font-size:15px}
+.about-english{font-size:15px}
+@media(max-width:800px){
+.hero .sub{font-size:15px}
+.stat span{font-size:12px}
+.statement span{font-size:14px}
+.contact-copy>p{font-size:14px}
+.about-english{font-size:14px}
+.club-facts dd{font-size:14px}
+.events .event-description{font-size:14px}
+.events .event-admission{font-size:12px}
+}
+@media(max-width:560px){
+.brand-wordmark{max-width:190px}
+.brand-wordmark b,#hdr .brand-wordmark b{font-size:13px;line-height:1.7}
+.brand-wordmark small,#hdr .brand-wordmark small{font-size:12px;line-height:1.7;max-width:190px}
+.cta{font-size:13px}
+.hero .sub{font-size:14px}
+.feature-copy p{font-size:14px}
+.feature-link{font-size:13px}
+.stat span{font-size:12px}
+.eyebrow,.club-footer .eyebrow{font-size:12px}
+.all-members{font-size:13px}
+.mi h3{font-size:14px}.mi p{font-size:12px}
+.rail-status{font-size:12px}
+.val h3{font-size:14px}.val p{font-size:13px}
+.cform h3{font-size:18px}
+.fld label,.contact-dialog .fld label{font-size:13px}
+.fld input,.fld select,.fld textarea{font-size:16px}
+.form-note,.contact-dialog .form-note{font-size:12px}
+.footer-name{font-size:13px}
+.footer-description,.copyright{font-size:12px}
+.collection-heading p{font-size:13px}
+.membership-dialog>p{font-size:13px}
+.membership-content>p{font-size:14px}
+.membership-content .social-link{font-size:12px}
+.footer-top p{font-size:14px}
+.footer-bottom{font-size:12px}
+.footer-cta{font-size:13px}
+.sponsor-name{font-size:12px}
+.sponsors-empty{font-size:13px}
+.contact-networks .network-label{font-size:14px}
+.contact-networks .network-handle{font-size:13px}
+.events .event-description{font-size:14px}
+.events .reg{font-size:14px}
+.gx-search input{font-size:16px}
+.gx-results{font-size:12px}
+}
+@media(max-width:350px){
+.brand-wordmark b,#hdr .brand-wordmark b{font-size:12px}
+.brand-wordmark small,#hdr .brand-wordmark small{font-size:11px}
+.stat span{font-size:11px}
+}
