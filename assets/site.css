@@ -206,3 +206,5 @@ img.soft.is-instant.is-loaded,.ph img.soft.is-instant.is-loaded{animation:none}
 
 /* Pre-registration form loading note */
 #team .members-strip:has(>.empty-state){display:block}.prereg-dialog .contact-intro{margin-bottom:20px}.prereg-dialog .cform .btn{justify-self:start}
+/* Standalone pre-registration page */
+.prereg-layout{max-width:620px;margin-inline:auto}.prereg-layout .collection-heading{margin-bottom:24px}.prereg-layout .cform .btn{justify-self:start}
