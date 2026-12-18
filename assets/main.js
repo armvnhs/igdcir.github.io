@@ -55,7 +55,9 @@ function wireForm(form,status,options){
     var phone=normalPhone(data.get('phone'));
     if(!/^\+?[0-9]{8,15}$/.test(phone)){status.textContent='شماره موبایل را کامل وارد کنید.';var phoneField=document.getElementById(options.phoneId);if(phoneField)phoneField.focus();return}
     data.set('phone',phone);
-    data.set('_subject',options.subject(data));
+    var isWeb3=url==='https://api.web3forms.com/submit';
+    if(isWeb3){data.delete('_gotcha');data.set('subject',options.subject(data));}
+    else{data.delete('access_key');data.set('_subject',options.subject(data));}
     var button=form.querySelector('[type="submit"]');
     form.dataset.sending='true';button.disabled=true;button.textContent='در حال ارسال…';status.textContent='';
     var controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},15000);

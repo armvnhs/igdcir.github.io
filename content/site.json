@@ -11,6 +11,7 @@
   "instagramUrl": "https://www.instagram.com/igdc.ir/",
   "contactFormUrl": "https://formspree.io/f/xljjeyzv",
   "preRegistrationFormUrl": "https://formspree.io/f/mkjbvbgz",
+  "preRegistrationFormKey": "",
   "membershipOpen": false,
   "membershipIllustration": "/assets/img/Sleep.png",
   "fontFamily": "Ravi",

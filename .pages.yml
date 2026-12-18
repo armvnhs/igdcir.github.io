@@ -47,7 +47,11 @@ content:
       - name: preRegistrationFormUrl
         label: Pre-registration form HTTPS endpoint
         type: string
-        description: Form service endpoint for Camp Design 2 pre-registration. Leave empty to reuse the contact form endpoint.
+        description: Form service endpoint for Camp Design 2 pre-registration. Use https://api.web3forms.com/submit for Web3Forms; leave empty to reuse the contact form endpoint.
+      - name: preRegistrationFormKey
+        label: Pre-registration form access key
+        type: string
+        description: Web3Forms access key (public, safe to store here). Required when the endpoint is https://api.web3forms.com/submit.
       - name: membershipOpen
         label: Membership is open
         type: boolean
