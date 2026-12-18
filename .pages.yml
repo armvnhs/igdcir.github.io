@@ -44,6 +44,10 @@ content:
         label: Contact form HTTPS endpoint
         type: string
         description: Verified form service endpoint. Leave empty to keep sending disabled.
+      - name: preRegistrationFormUrl
+        label: Pre-registration form HTTPS endpoint
+        type: string
+        description: Form service endpoint for Camp Design 2 pre-registration. Leave empty to reuse the contact form endpoint.
       - name: membershipOpen
         label: Membership is open
         type: boolean
@@ -273,6 +277,9 @@ content:
           - name: registrationUrl
             label: Registration URL
             type: string
+          - name: preRegistration
+            label: Pre-registration (opens form)
+            type: boolean
   - name: footer
     label: Footer
     type: file

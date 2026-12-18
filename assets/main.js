@@ -41,7 +41,38 @@ function setupEvents(){document.querySelectorAll('.events').forEach(function(rai
 setupEvents();document.addEventListener('igdc:content',setupEvents);
 var form=document.getElementById('cf'),formStatus=document.getElementById('fstat');
 function endpoint(value){try{var url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch(error){return ''}}
-if(form)form.addEventListener('submit',async function(event){event.preventDefault();if(form.dataset.sending==='true')return;if(!form.checkValidity()){form.reportValidity();return}var url=endpoint(form.dataset.endpoint);if(!url){formStatus.textContent='ارسال فرم هنوز فعال نشده؛ لطفاً از تلگرام با ما در تماس باشید.';return}var data=new FormData(form);if(data.get('_gotcha'))return;var phone=String(data.get('phone')||'').replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/[\s()-]/g,'');if(!/^\+?[0-9]{8,15}$/.test(phone)){formStatus.textContent='شماره موبایل را کامل وارد کنید.';document.getElementById('fphone').focus();return}data.set('phone',phone);data.set('_subject','پیام از باشگاه طراحان گرافیک اصفهان — '+data.get('subject'));var button=form.querySelector('[type="submit"]');form.dataset.sending='true';button.disabled=true;button.textContent='در حال ارسال…';formStatus.textContent='';var controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},15000);try{var response=await fetch(url,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});if(!response.ok)throw new Error('Submission rejected');formStatus.textContent='پیام شما دریافت شد. ممنون که برای ما نوشتید.';form.reset()}catch(error){formStatus.textContent='ارسال انجام نشد. دوباره تلاش کنید یا در تلگرام پیام بدهید.'}finally{clearTimeout(timeout);form.dataset.sending='false';button.disabled=false;button.innerHTML='ارسال پیام <svg class="i" aria-hidden="true"><use href="#chev"/></svg>'}});
+function normalPhone(value){return String(value||'').replace(/[۰-۹]/g,function(c){return String(c.charCodeAt(0)-1776)}).replace(/[٠-٩]/g,function(c){return String(c.charCodeAt(0)-1632)}).replace(/[\s()-]/g,'')}
+function wireForm(form,status,options){
+  if(!form||!status)return;
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();
+    if(form.dataset.sending==='true')return;
+    if(!form.checkValidity()){form.reportValidity();return}
+    var url=endpoint(form.dataset.endpoint);
+    if(!url){status.textContent=options.disabledMessage;return}
+    var data=new FormData(form);
+    if(data.get('_gotcha'))return;
+    var phone=normalPhone(data.get('phone'));
+    if(!/^\+?[0-9]{8,15}$/.test(phone)){status.textContent='شماره موبایل را کامل وارد کنید.';var phoneField=document.getElementById(options.phoneId);if(phoneField)phoneField.focus();return}
+    data.set('phone',phone);
+    data.set('_subject',options.subject(data));
+    var button=form.querySelector('[type="submit"]');
+    form.dataset.sending='true';button.disabled=true;button.textContent='در حال ارسال…';status.textContent='';
+    var controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},15000);
+    try{
+      var response=await fetch(url,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal});
+      if(!response.ok)throw new Error('Submission rejected');
+      status.textContent=options.successMessage;
+      form.reset();
+    }catch(error){status.textContent=options.errorMessage}
+    finally{clearTimeout(timeout);form.dataset.sending='false';button.disabled=false;button.innerHTML=options.buttonLabel+' <svg class="i" aria-hidden="true"><use href="#chev"/></svg>'}
+  });
+}
+wireForm(form,formStatus,{phoneId:'fphone',subject:function(data){return 'پیام از باشگاه طراحان گرافیک اصفهان — '+data.get('subject')},disabledMessage:'ارسال فرم هنوز فعال نشده؛ لطفاً از تلگرام با ما در تماس باشید.',successMessage:'پیام شما دریافت شد. ممنون که برای ما نوشتید.',errorMessage:'ارسال انجام نشد. دوباره تلاش کنید یا در تلگرام پیام بدهید.',buttonLabel:'ارسال پیام'});
+var prereg=document.getElementById('prereg-dialog'),preregForm=document.getElementById('prf'),preregStatus=document.getElementById('prstat');
+document.addEventListener('click',function(event){if(event.target.closest('[data-preregister]')){menu(false);if(prereg&&typeof prereg.showModal==='function'){if(preregForm)preregForm.reset();if(preregStatus)preregStatus.textContent='';var eventField=document.getElementById('prereg-event'),title=event.target.closest('[data-preregister]').getAttribute('data-event')||'کمپ دیزاین ۲';if(eventField){eventField.value=title;eventField.setAttribute('value',title)}prereg.showModal()}}if(event.target.closest('[data-close-prereg]')&&prereg)prereg.close()});
+if(prereg)prereg.addEventListener('click',function(event){if(event.target!==prereg)return;var rect=prereg.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)prereg.close()});
+wireForm(preregForm,preregStatus,{phoneId:'prphone',subject:function(data){return 'پیش‌ثبت‌نام '+(data.get('event')||'کمپ دیزاین ۲')+' — '+data.get('name')},disabledMessage:'ثبت پیش‌ثبت‌نام هنوز فعال نشده؛ لطفاً از تلگرام با ما در تماس باشید.',successMessage:'پیش‌ثبت‌نام شما ثبت شد. بعد از برگزاری رویداد از طریق ایمیل و پیامک با شما هماهنگ می‌کنیم.',errorMessage:'ارسال انجام نشد. دوباره تلاش کنید یا در تلگرام پیام بدهید.',buttonLabel:'ثبت پیش‌ثبت‌نام'});
 })();
 
 /* Soft image loading and staged reveal. */

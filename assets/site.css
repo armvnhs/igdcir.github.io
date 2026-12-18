@@ -131,7 +131,7 @@ button.footer-cta{border:0;text-align:right}
 .events .event-meta span{display:inline-flex;align-items:center;gap:5px}.events .event-meta .i{width:15px;height:15px}
 .events .event-admission{display:inline-flex;align-items:center;max-width:100%;font-size:12px;line-height:1.6;padding:3px 9px;border-radius:999px}
 .events .event-admission.free{background:#eaf7ef;color:#277548}.events .event-admission.paid{background:#fff0e6;color:#b94815}
-.events .reg{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:42px;padding:9px 14px;font-size:13px;line-height:1.8;background:var(--accent);color:#fff;border-radius:10px}
+.events .reg{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:42px;padding:9px 14px;font-size:13px;line-height:1.8;background:var(--accent);color:#fff;border-radius:10px;border:0}
 .events .reg:hover{background:var(--accent-ink)}.events .reg .i{width:16px;height:16px}
 .events .event-pending{font-size:12px;line-height:1.8;color:var(--accent-ink)}
 .events .event-category,.events .event-status,.events-controls{display:none!important}
@@ -203,3 +203,6 @@ img.soft.is-instant.is-loaded,.ph img.soft.is-instant.is-loaded{animation:none}
 .feature-stage.has-banner{display:grid}
 .feature-stage.has-banner .feature-slide,.feature-stage.has-banner .feature-slide.active{display:block;grid-area:1/1;position:relative}
 @media(prefers-reduced-motion:reduce){.feature-slide,.feature-slide.active{transition:none}}
+
+/* Pre-registration form loading note */
+#team .members-strip:has(>.empty-state){display:block}.prereg-dialog .contact-intro{margin-bottom:20px}.prereg-dialog .cform .btn{justify-self:start}
